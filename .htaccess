@@ -1,0 +1,25 @@
+DirectoryIndex index.php
+
+# Rewrite rules para URLs amigáveis
+RewriteEngine On
+
+# Redirecionar pasta raiz para index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^$ index.php [L]
+
+# Permitir acesso direto aos arquivos necessários
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(assets|api|config|controllers|models|database)/.*$ - [L]
+
+# Bloquear acesso direto a arquivos sensíveis
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "database.php">
+    Order Allow,Deny
+    Deny from all
+</Files>

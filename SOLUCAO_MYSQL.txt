@@ -1,0 +1,50 @@
+SOLUÇÃO DEFINITIVA PARA ERRO INTERNO DO SERVIDOR MYSQL
+=======================================================
+
+PASSOS PARA RESOLVER O PROBLEMA:
+
+1. PRIMEIRO PASSO - TESTE DE DIAGNÓSTICO:
+   - Faça upload do arquivo test_connection.php para sua hospedagem
+   - Acesse: https://seusite.com/test_connection.php
+   - Este arquivo mostrará exatamente qual é o problema
+
+2. VERIFICAR CREDENCIAIS NO config/config.php:
+   - Confirme se DB_HOST, DB_NAME, DB_USER e DB_PASS estão corretos
+   - Se usar cPanel, o DB_HOST pode ser "localhost" ou um IP específico
+
+3. CRIAR O BANCO DE DADOS:
+   - No cPanel (ou painel do seu provedor), vá em "Bancos de Dados MySQL"
+   - Execute TODO o conteúdo do arquivo database/mysql_schema.sql
+   - Isso criará as tabelas e dados iniciais
+
+4. VERIFICAR PERMISSÕES:
+   - No cPanel, certifique-se que o usuário tem TODAS as permissões no banco
+   - Se necessário, recrie o usuário com permissões completas
+
+5. PARA VER ERROS DETALHADOS (temporário):
+   - Acesse seu site com: https://seusite.com/?debug=1
+   - Isso mostrará erros detalhados para diagnóstico
+   - REMOVA o parâmetro debug depois de resolver!
+
+6. VERIFICAR EXTENSÕES PHP:
+   - Confirme se PDO e PDO_MySQL estão ativos no seu servidor
+   - No cPanel, vá em "Seletor de Versão do PHP" → "Extensões"
+
+RESOLUÇÃO DE PROBLEMAS COMUNS:
+
+Erro "Access denied":
+→ Credenciais erradas ou usuário sem permissão
+
+Erro "Unknown database":
+→ Nome do banco incorreto ou banco não criado
+
+Erro "Can't connect to MySQL server":
+→ Host incorreto ou servidor MySQL parado
+
+Erro "Table doesn't exist":
+→ Execute o arquivo mysql_schema.sql no seu banco
+
+IMPORTANTE:
+- Delete o arquivo test_connection.php após resolver!
+- O sistema funciona automaticamente com MySQL ou PostgreSQL
+- Não precisa alterar mais nada no código!

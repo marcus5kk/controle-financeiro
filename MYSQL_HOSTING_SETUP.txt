@@ -1,0 +1,56 @@
+CONFIGURAÇÃO PARA SEU PROVEDOR MYSQL (HostGator, etc.)
+=======================================================
+
+Para usar este sistema na sua hospedagem MySQL, siga estes passos:
+
+1. CONFIGURAÇÃO DO BANCO DE DADOS:
+   - Edite o arquivo config/config.php com suas informações:
+   
+   define('DB_HOST', 'localhost'); // ou o host do seu provedor
+   define('DB_NAME', 'seu_nome_do_banco');
+   define('DB_USER', 'seu_usuario');
+   define('DB_PASS', 'sua_senha');
+   define('DB_PORT', '3306');
+
+2. CRIAÇÃO DO BANCO DE DADOS:
+   - No painel do seu provedor (cPanel, etc.), execute o arquivo:
+     database/mysql_schema.sql
+   - Isso criará todas as tabelas e dados iniciais
+
+3. VERIFICAÇÃO DE FUNCIONAMENTO:
+   - O sistema automaticamente detecta se está no Replit (PostgreSQL)
+     ou na sua hospedagem (MySQL)
+   - Não precisa alterar mais nada no código!
+
+4. EXTENSÕES PHP NECESSÁRIAS:
+   - PDO
+   - PDO_MySQL
+   - (geralmente já estão ativas na maioria das hospedagens)
+
+5. RESOLUÇÃO DE PROBLEMAS:
+   
+   Se aparecer "Erro interno do servidor":
+   
+   a) Verifique se as informações do banco estão corretas
+   b) Ative a exibição de erros temporariamente no config/config.php:
+      error_reporting(E_ALL);
+      ini_set('display_errors', 1);
+   
+   c) Verifique se o banco foi criado corretamente
+   d) Confirme que seu usuário tem permissões no banco
+   
+6. UPLOAD DOS ARQUIVOS:
+   - Faça upload de todos os arquivos para a pasta public_html
+     (ou www, dependendo do seu provedor)
+   - Mantenha a estrutura de pastas igual
+
+7. TESTE:
+   - Acesse seu site
+   - Tente fazer login (use o sistema de registro primeiro)
+   - Verifique se todas as páginas funcionam
+
+OBSERVAÇÕES:
+- O sistema funciona tanto no Replit quanto na sua hospedagem
+- No Replit usa PostgreSQL automaticamente  
+- Na sua hospedagem usa MySQL conforme configurado
+- Código é o mesmo, só muda a configuração!
